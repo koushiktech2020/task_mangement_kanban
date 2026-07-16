@@ -25,20 +25,17 @@ const Login = () => {
           <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-(--color-accent-soft) text-(--color-accent) lg:hidden">
             <SquareKanban className="size-5" strokeWidth={2.25} />
           </div>
-          <h1 className="font-display text-2xl font-semibold tracking-tight text-(--color-text)">
+          <h1 className="text-2xl font-extrabold tracking-tight text-(--color-text)">
             Welcome back
           </h1>
-          <p className="mt-1.5 text-sm text-(--color-text-muted) lg:hidden">
+          <p className="mt-1.5 text-sm text-(--color-text-muted)">
             Sign in to get back to your board — your tasks are right where you left them.
-          </p>
-          <p className="mt-1.5 hidden font-mono text-xs text-(--color-text-faint) lg:block">
-            {"// plan · drag · ship"}
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col gap-4 rounded-2xl border border-(--color-border) bg-(--color-surface) p-6 shadow-panel"
+          className="flex flex-col gap-4 rounded-xl border border-(--color-border) bg-(--color-surface) p-6 shadow-sm"
         >
           <Input
             label="Email"

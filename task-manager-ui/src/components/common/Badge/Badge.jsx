@@ -1,17 +1,17 @@
 /* ════ ▶ BADGE ════ */
-/* A small signal-light pill. `color` is a CSS color value (usually one
-   of the --color-status-* / --color-accent tokens). */
+/* Small categorical label, matching react_demo's PaymentBadge:
+   a tinted background with solid-colored text, no extra ornament.
+   `color` is a CSS color value (usually a --color-status-* token). */
 
 const Badge = ({ color, children }) => {
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium font-mono"
+      className="inline-block whitespace-nowrap rounded px-2 py-0.5 text-xs font-medium"
       style={{
         color,
-        backgroundColor: `color-mix(in srgb, ${color} 16%, transparent)`,
+        backgroundColor: `color-mix(in srgb, ${color} 14%, transparent)`,
       }}
     >
-      <span className="size-1.5 rounded-full" style={{ backgroundColor: color }} />
       {children}
     </span>
   );

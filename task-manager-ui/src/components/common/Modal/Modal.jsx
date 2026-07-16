@@ -32,16 +32,16 @@ const Modal = ({ isOpen, onClose, title, description, children, size = "md" }) =
       aria-labelledby="modal-title"
     >
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/50"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
-        className={`relative w-full ${sizeClass} rounded-2xl border border-(--color-border) bg-(--color-surface) p-6 shadow-2xl animate-[modalIn_180ms_cubic-bezier(0.16,1,0.3,1)]`}
+        className={`relative w-full ${sizeClass} rounded-xl border border-(--color-border) bg-(--color-surface) p-6 shadow-xl animate-[modalIn_180ms_cubic-bezier(0.16,1,0.3,1)]`}
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <h2 id="modal-title" className="font-display text-lg font-semibold text-(--color-text)">
+            <h2 id="modal-title" className="text-lg font-bold text-(--color-text)">
               {title}
             </h2>
             {description && (
@@ -52,7 +52,7 @@ const Modal = ({ isOpen, onClose, title, description, children, size = "md" }) =
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-md p-1.5 text-(--color-text-faint) transition-colors hover:bg-(--color-surface-2) hover:text-(--color-text)"
+            className="rounded-md p-1.5 text-(--color-text-faint) transition-colors hover:bg-(--color-surface-3) hover:text-(--color-text)"
           >
             <X className="size-4" />
           </button>

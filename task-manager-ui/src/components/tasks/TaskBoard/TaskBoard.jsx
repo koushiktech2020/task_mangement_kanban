@@ -49,7 +49,7 @@ const TaskBoard = ({ tasks, onEdit, onDelete }) => {
       onDragEnd={handleDragEnd}
       onDragCancel={() => setActiveTask(null)}
     >
-      <div className="mx-auto flex w-full max-w-[1600px] flex-1 items-start gap-6 overflow-x-auto px-4 pb-10 sm:px-8">
+      <div className="mx-auto flex w-full max-w-[1180px] flex-1 items-start gap-5 overflow-x-auto px-4 pb-10 sm:px-8">
         {BOARD_COLUMNS.map((column) => (
           <TaskColumn
             key={column.id}
@@ -63,7 +63,7 @@ const TaskBoard = ({ tasks, onEdit, onDelete }) => {
 
       <DragOverlay dropAnimation={{ duration: 180, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }}>
         {activeTask ? (
-          <div className="w-[280px] rotate-2">
+          <div className="w-72">
             <TaskCard task={activeTask} onEdit={() => {}} onDelete={() => {}} />
           </div>
         ) : null}

@@ -13,12 +13,12 @@ const App = () => {
         toastOptions={{
           style: {
             background: "#ffffff",
-            color: "#12161c",
-            border: "1px solid #e2e6eb",
-            boxShadow: "0 8px 24px -4px rgba(18, 22, 28, 0.12)",
+            color: "#111827",
+            border: "1px solid #e5e7eb",
+            boxShadow: "0 4px 12px -2px rgba(17, 24, 39, 0.1)",
             fontSize: "13px",
           },
-          success: { iconTheme: { primary: "#16a34a", secondary: "#ffffff" } },
+          success: { iconTheme: { primary: "#059669", secondary: "#ffffff" } },
           error: { iconTheme: { primary: "#dc2626", secondary: "#ffffff" } },
         }}
       />

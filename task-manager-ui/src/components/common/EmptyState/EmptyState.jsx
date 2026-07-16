@@ -5,7 +5,7 @@ const EmptyState = ({ icon: Icon, title, description, action }) => {
     <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-(--color-border) px-4 py-10 text-center">
       {Icon && (
         <div className="flex size-10 items-center justify-center rounded-full bg-(--color-surface-3)">
-          <Icon className="size-4.5 text-(--color-text-faint)" strokeWidth={1.75} />
+          <Icon className="size-4 text-(--color-text-faint)" strokeWidth={1.75} />
         </div>
       )}
       <div>

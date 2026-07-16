@@ -8,12 +8,12 @@ import { TASK_PRIORITY_OPTIONS } from "@/constants/taskConstants";
 
 const TaskFilters = ({ search, onSearchChange, priority, onPriorityChange, onAddClick }) => {
   return (
-    <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-4 px-4 pb-6 pt-8 sm:flex-row sm:items-end sm:justify-between sm:px-8">
+    <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-4 px-4 pb-6 pt-8 sm:flex-row sm:items-end sm:justify-between sm:px-8">
       <div>
-        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-(--color-accent)">
+        <span className="inline-block rounded-full bg-(--color-accent-soft) px-3 py-1 text-xs font-semibold uppercase tracking-wide text-(--color-accent-strong)">
           Board
-        </p>
-        <h1 className="mt-1 font-display text-[26px] font-semibold tracking-tight text-(--color-text)">
+        </span>
+        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-(--color-text)">
           Your tasks
         </h1>
         <p className="mt-1 text-sm text-(--color-text-muted)">Drag a card to change its status.</p>

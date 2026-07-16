@@ -8,7 +8,7 @@ const Input = ({ label, error, icon: Icon, className, id, ...rest }) => {
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={inputId} className="text-xs font-medium text-(--color-text-muted)">
+        <label htmlFor={inputId} className="text-xs font-semibold uppercase tracking-wide text-(--color-text-muted)">
           {label}
         </label>
       )}
@@ -19,10 +19,10 @@ const Input = ({ label, error, icon: Icon, className, id, ...rest }) => {
         <input
           id={inputId}
           className={cx(
-            "h-10 w-full rounded-lg border bg-(--color-surface) px-3 text-sm text-(--color-text) shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-shadow",
-            "placeholder:text-(--color-text-faint) focus:shadow-[0_0_0_3px_var(--color-accent-soft)] focus:outline-none",
+            "h-10 w-full rounded-lg border bg-(--color-surface) px-3 text-sm text-(--color-text) transition-colors",
+            "placeholder:text-(--color-text-faint) focus:border-(--color-accent) focus:outline-none focus:ring-2 focus:ring-(--color-accent-soft)",
             Icon && "pl-9",
-            error ? "border-(--color-danger)" : "border-(--color-border)",
+            error ? "border-(--color-danger)" : "border-(--color-border-input)",
             className
           )}
           {...rest}

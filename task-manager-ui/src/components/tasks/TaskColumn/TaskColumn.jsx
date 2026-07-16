@@ -5,28 +5,30 @@ import EmptyState from "@/components/common/EmptyState";
 import { cx } from "@/utils/classNames";
 
 /* ════ ▶ TASK COLUMN ════ */
+/* A plain white card (rounded-xl border shadow-sm), matching
+   react_demo's section styling — no heavy shadows or exotic radii. */
 
 const TaskColumn = ({ column, tasks, onEdit, onDelete }) => {
   const { setNodeRef, isOver } = useDroppable({ id: column.id });
 
   return (
-    <div className="flex w-[300px] shrink-0 flex-col sm:w-[320px]">
-      <div className="flex flex-1 flex-col rounded-2xl border border-(--color-border) bg-(--color-surface) shadow-panel">
+    <div className="flex min-w-[264px] flex-1 flex-col">
+      <div className="flex flex-1 flex-col rounded-xl border border-(--color-border) bg-(--color-surface) shadow-sm">
         <div className="flex items-center justify-between px-4 pb-3 pt-4">
           <div className="flex items-center gap-2">
             <span
-              className="size-2 rounded-full ring-4"
-              style={{ backgroundColor: column.color, boxShadow: `0 0 0 4px ${column.color}1a` }}
+              className="size-2 rounded-full"
+              style={{ backgroundColor: column.color }}
               aria-hidden="true"
             />
             <div>
-              <h2 className="font-display text-[13px] font-semibold uppercase tracking-wide text-(--color-text)">
+              <h2 className="text-[13px] font-semibold uppercase tracking-wide text-(--color-text)">
                 {column.label}
               </h2>
               <p className="text-[11px] text-(--color-text-faint)">{column.description}</p>
             </div>
           </div>
-          <span className="min-w-[22px] rounded-full border border-(--color-border) bg-(--color-surface-3) px-2 py-0.5 text-center font-mono text-[11px] font-medium text-(--color-text-muted)">
+          <span className="min-w-[22px] rounded-full bg-(--color-surface-3) px-2 py-0.5 text-center text-[11px] font-medium text-(--color-text-muted)">
             {tasks.length}
           </span>
         </div>
@@ -36,8 +38,8 @@ const TaskColumn = ({ column, tasks, onEdit, onDelete }) => {
         <div
           ref={setNodeRef}
           className={cx(
-            "flex min-h-[220px] flex-1 flex-col gap-2.5 rounded-b-2xl p-3 transition-colors duration-150",
-            isOver && "bg-(--color-accent-soft) ring-2 ring-inset ring-(--color-accent)/50"
+            "flex min-h-[220px] flex-1 flex-col gap-2.5 rounded-b-xl p-3 transition-colors duration-150",
+            isOver && "bg-(--color-accent-soft)"
           )}
         >
           {tasks.length === 0 ? (

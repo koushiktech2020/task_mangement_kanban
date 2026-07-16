@@ -44,21 +44,19 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
         if (event.key === "Enter") onEdit(task);
       }}
       className={cx(
-        "group relative cursor-grab touch-none rounded-2xl border border-(--color-border) bg-(--color-surface) p-4 text-left transition-all duration-200 active:cursor-grabbing",
-        isDragging
-          ? "z-40 rotate-1 opacity-95 shadow-elevated"
-          : "shadow-card hover:-translate-y-0.5 hover:border-(--color-border) hover:shadow-card-hover"
+        "group relative cursor-grab touch-none rounded-xl border border-(--color-border) bg-(--color-surface) p-3.5 text-left transition-shadow active:cursor-grabbing",
+        isDragging ? "z-40 opacity-90 shadow-lg" : "shadow-sm hover:shadow-md"
       )}
     >
       {/* Priority signal bar */}
       <span
-        className="absolute left-0 top-4 bottom-4 w-[3px] rounded-full opacity-90"
+        className="absolute left-0 top-3.5 bottom-3.5 w-[3px] rounded-full"
         style={{ backgroundColor: priority.color }}
         aria-hidden="true"
       />
 
       <div className="min-w-0 pl-3">
-        <p className="text-[13.5px] font-semibold leading-snug tracking-tight text-(--color-text)">
+        <p className="text-[13.5px] font-semibold leading-snug text-(--color-text)">
           {task.title}
         </p>
 
@@ -68,13 +66,13 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
           </p>
         )}
 
-        <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-(--color-border-soft) pt-3">
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-(--color-border-soft) pt-2.5">
           <div className="flex min-w-0 items-center gap-2">
             <Badge color={priority.color}>{priority.label}</Badge>
             {dueLabel && (
               <span
                 className={cx(
-                  "inline-flex items-center gap-1 whitespace-nowrap font-mono text-[11px]",
+                  "inline-flex items-center gap-1 whitespace-nowrap text-[11px]",
                   overdue ? "font-medium text-(--color-danger)" : "text-(--color-text-faint)"
                 )}
               >
@@ -89,7 +87,7 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
               type="button"
               onClick={stop(onEdit)}
               aria-label="Edit task"
-              className="rounded-lg p-1.5 text-(--color-text-faint) transition-colors hover:bg-(--color-surface-3) hover:text-(--color-text)"
+              className="rounded-md p-1.5 text-(--color-text-faint) transition-colors hover:bg-(--color-surface-3) hover:text-(--color-text)"
             >
               <Pencil className="size-3.5" />
             </button>
@@ -97,7 +95,7 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
               type="button"
               onClick={stop(onDelete)}
               aria-label="Delete task"
-              className="rounded-lg p-1.5 text-(--color-text-faint) transition-colors hover:bg-(--color-danger-soft) hover:text-(--color-danger)"
+              className="rounded-md p-1.5 text-(--color-text-faint) transition-colors hover:bg-(--color-danger-soft) hover:text-(--color-danger)"
             >
               <Trash2 className="size-3.5" />
             </button>

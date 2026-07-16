@@ -9,7 +9,7 @@ const Select = ({ label, error, options, placeholder, className, id, ...rest }) 
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={selectId} className="text-xs font-medium text-(--color-text-muted)">
+        <label htmlFor={selectId} className="text-xs font-semibold uppercase tracking-wide text-(--color-text-muted)">
           {label}
         </label>
       )}
@@ -17,9 +17,9 @@ const Select = ({ label, error, options, placeholder, className, id, ...rest }) 
         <select
           id={selectId}
           className={cx(
-            "h-10 w-full appearance-none rounded-lg border bg-(--color-surface) px-3 pr-9 text-sm text-(--color-text) shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-shadow",
-            "focus:shadow-[0_0_0_3px_var(--color-accent-soft)] focus:outline-none",
-            error ? "border-(--color-danger)" : "border-(--color-border)",
+            "h-10 w-full appearance-none rounded-lg border bg-(--color-surface) px-3 pr-9 text-sm text-(--color-text) transition-colors",
+            "focus:border-(--color-accent) focus:outline-none focus:ring-2 focus:ring-(--color-accent-soft)",
+            error ? "border-(--color-danger)" : "border-(--color-border-input)",
             className
           )}
           {...rest}

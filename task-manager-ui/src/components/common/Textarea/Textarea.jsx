@@ -8,7 +8,7 @@ const Textarea = ({ label, error, className, id, rows = 3, ...rest }) => {
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={textareaId} className="text-xs font-medium text-(--color-text-muted)">
+        <label htmlFor={textareaId} className="text-xs font-semibold uppercase tracking-wide text-(--color-text-muted)">
           {label}
         </label>
       )}
@@ -16,9 +16,9 @@ const Textarea = ({ label, error, className, id, rows = 3, ...rest }) => {
         id={textareaId}
         rows={rows}
         className={cx(
-          "w-full resize-none rounded-lg border bg-(--color-surface-2) px-3 py-2 text-sm text-(--color-text) transition-colors",
-          "placeholder:text-(--color-text-faint) focus:border-(--color-accent)",
-          error ? "border-(--color-danger)" : "border-(--color-border)",
+          "w-full resize-none rounded-lg border bg-(--color-surface) px-3 py-2 text-sm text-(--color-text) transition-colors",
+          "placeholder:text-(--color-text-faint) focus:border-(--color-accent) focus:outline-none focus:ring-2 focus:ring-(--color-accent-soft)",
+          error ? "border-(--color-danger)" : "border-(--color-border-input)",
           className
         )}
         {...rest}
