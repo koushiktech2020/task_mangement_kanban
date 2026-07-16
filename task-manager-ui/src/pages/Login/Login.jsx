@@ -22,20 +22,20 @@ const Login = () => {
     <AuthLayout>
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-(--color-accent-soft) text-(--color-accent) lg:hidden">
+          <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-accent-soft text-(--color-accent) lg:hidden">
             <SquareKanban className="size-5" strokeWidth={2.25} />
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-(--color-text)">
+          <h1 className="text-2xl font-extrabold tracking-tight text-text">
             Welcome back
           </h1>
-          <p className="mt-1.5 text-sm text-(--color-text-muted)">
+          <p className="mt-1.5 text-sm text-text-muted">
             Sign in to get back to your board — your tasks are right where you left them.
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col gap-4 rounded-xl border border-(--color-border) bg-(--color-surface) p-6 shadow-sm"
+          className="flex flex-col gap-4 rounded-xl border border-border bg-(--color-surface) p-6 shadow-sm"
         >
           <Input
             label="Email"
@@ -58,14 +58,14 @@ const Login = () => {
             required
           />
 
-          {loginError && <p className="text-xs text-(--color-danger)">{loginError}</p>}
+          {loginError && <p className="text-xs text-danger">{loginError}</p>}
 
           <Button type="submit" isLoading={isLoggingIn} className="mt-1 w-full">
             Sign in
           </Button>
         </form>
 
-        <p className="mt-5 text-center text-sm text-(--color-text-muted)">
+        <p className="mt-5 text-center text-sm text-text-muted">
           New here?{" "}
           <Link to={ROUTE_PATHS.REGISTER} className="font-medium text-(--color-accent) hover:underline">
             Create an account
