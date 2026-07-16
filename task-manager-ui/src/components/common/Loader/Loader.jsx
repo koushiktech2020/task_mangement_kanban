@@ -7,7 +7,7 @@ const Loader = ({ label = "Loading…", fullHeight = false, className }) => {
   return (
     <div
       className={cx(
-        "flex flex-col items-center justify-center gap-3 text-(--color-text-muted)",
+        "flex flex-col items-center justify-center gap-3 text-text-muted",
         fullHeight && "min-h-[50vh]",
         className
       )}

@@ -7,7 +7,7 @@ const VARIANT_CLASSES = {
   primary: "bg-(--color-accent) text-(--color-accent-ink) hover:bg-(--color-accent-strong)",
   secondary:
     "bg-(--color-surface) text-(--color-text) border border-(--color-border-input) hover:bg-(--color-surface-3)",
-  ghost: "bg-transparent text-(--color-text-muted) hover:text-(--color-text) hover:bg-(--color-surface-3)",
+  ghost: "bg-transparent text-text-muted hover:text-(--color-text) hover:bg-(--color-surface-3)",
   danger: "bg-(--color-danger) text-white hover:brightness-110",
 };
 

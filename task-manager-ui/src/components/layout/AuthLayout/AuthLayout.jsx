@@ -51,7 +51,7 @@ const AuthLayout = ({ children }) => {
           <span className="text-(--color-accent)">Actually ship it.</span>
         </h1>
 
-        <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-(--color-text-muted)">
+        <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-text-muted">
           A focused kanban board for your day-to-day tasks. Organize what's next, flag what's
           urgent, and drag things to done — no clutter, no setup.
         </p>
@@ -64,7 +64,7 @@ const AuthLayout = ({ children }) => {
               </div>
               <div>
                 <p className="text-sm font-semibold text-(--color-text)">{feature.title}</p>
-                <p className="mt-0.5 text-[13px] leading-relaxed text-(--color-text-muted)">
+                <p className="mt-0.5 text-[13px] leading-relaxed text-text-muted">
                   {feature.description}
                 </p>
               </div>

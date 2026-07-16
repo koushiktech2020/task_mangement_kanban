@@ -45,14 +45,14 @@ const Modal = ({ isOpen, onClose, title, description, children, size = "md" }) =
               {title}
             </h2>
             {description && (
-              <p className="mt-1 text-sm text-(--color-text-muted)">{description}</p>
+              <p className="mt-1 text-sm text-text-muted">{description}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-md p-1.5 text-(--color-text-faint) transition-colors hover:bg-(--color-surface-3) hover:text-(--color-text)"
+            className="rounded-md p-1.5 text-text-faint transition-colors hover:bg-(--color-surface-3) hover:text-(--color-text)"
           >
             <X className="size-4" />
           </button>

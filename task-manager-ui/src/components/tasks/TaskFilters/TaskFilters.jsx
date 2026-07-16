@@ -16,7 +16,7 @@ const TaskFilters = ({ search, onSearchChange, priority, onPriorityChange, onAdd
         <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-(--color-text)">
           Your tasks
         </h1>
-        <p className="mt-1 text-sm text-(--color-text-muted)">Drag a card to change its status.</p>
+        <p className="mt-1 text-sm text-text-muted">Drag a card to change its status.</p>
       </div>
 
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">

@@ -25,10 +25,10 @@ const TaskColumn = ({ column, tasks, onEdit, onDelete }) => {
               <h2 className="text-[13px] font-semibold uppercase tracking-wide text-(--color-text)">
                 {column.label}
               </h2>
-              <p className="text-[11px] text-(--color-text-faint)">{column.description}</p>
+              <p className="text-[11px] text-text-faint">{column.description}</p>
             </div>
           </div>
-          <span className="min-w-[22px] rounded-full bg-(--color-surface-3) px-2 py-0.5 text-center text-[11px] font-medium text-(--color-text-muted)">
+          <span className="min-w-[22px] rounded-full bg-(--color-surface-3) px-2 py-0.5 text-center text-[11px] font-medium text-text-muted">
             {tasks.length}
           </span>
         </div>

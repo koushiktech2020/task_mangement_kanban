@@ -61,7 +61,7 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
         </p>
 
         {task.description && (
-          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-(--color-text-muted)">
+          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-text-muted">
             {task.description}
           </p>
         )}
@@ -73,7 +73,7 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
               <span
                 className={cx(
                   "inline-flex items-center gap-1 whitespace-nowrap text-[11px]",
-                  overdue ? "font-medium text-(--color-danger)" : "text-(--color-text-faint)"
+                  overdue ? "font-medium text-(--color-danger)" : "text-text-faint"
                 )}
               >
                 <CalendarClock className="size-3" />
@@ -87,7 +87,7 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
               type="button"
               onClick={stop(onEdit)}
               aria-label="Edit task"
-              className="rounded-md p-1.5 text-(--color-text-faint) transition-colors hover:bg-(--color-surface-3) hover:text-(--color-text)"
+              className="rounded-md p-1.5 text-text-faint transition-colors hover:bg-(--color-surface-3) hover:text-(--color-text)"
             >
               <Pencil className="size-3.5" />
             </button>
@@ -95,7 +95,7 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
               type="button"
               onClick={stop(onDelete)}
               aria-label="Delete task"
-              className="rounded-md p-1.5 text-(--color-text-faint) transition-colors hover:bg-(--color-danger-soft) hover:text-(--color-danger)"
+              className="rounded-md p-1.5 text-text-faint transition-colors hover:bg-(--color-danger-soft) hover:text-(--color-danger)"
             >
               <Trash2 className="size-3.5" />
             </button>

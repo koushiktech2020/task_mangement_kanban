@@ -29,7 +29,7 @@ const Header = () => {
             </div>
             <div className="flex flex-col leading-none">
               <span className="text-[13px] font-medium text-(--color-text)">{user?.name}</span>
-              <span className="mt-0.5 text-[11px] text-(--color-text-faint)">{user?.email}</span>
+              <span className="mt-0.5 text-[11px] text-text-faint">{user?.email}</span>
             </div>
           </div>
 
@@ -39,7 +39,7 @@ const Header = () => {
             type="button"
             onClick={() => setIsLogoutConfirmOpen(true)}
             aria-label="Sign out"
-            className="flex size-9 items-center justify-center rounded-lg text-(--color-text-faint) transition-colors hover:bg-(--color-danger-soft) hover:text-(--color-danger)"
+            className="flex size-9 items-center justify-center rounded-lg text-text-faint transition-colors hover:bg-(--color-danger-soft) hover:text-(--color-danger)"
           >
             <LogOut className="size-4" />
           </button>
