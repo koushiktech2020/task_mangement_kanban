@@ -1,0 +1,14 @@
+/* ════ ▶ API ENDPOINTS ════ */
+/* Relative to the axios instance's baseURL (see api/axiosClient.js) */
+
+export const API_ENDPOINTS = {
+  AUTH: {
+    REGISTER: "/auth/register",
+    LOGIN: "/auth/login",
+    ME: "/auth/me",
+  },
+  TASKS: {
+    BASE: "/tasks",
+    BY_ID: (id) => `/tasks/${id}`,
+  },
+};
