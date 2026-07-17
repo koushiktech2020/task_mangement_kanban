@@ -9,7 +9,7 @@ A task management UI — sign in, drag tasks across a kanban board, and manage t
 - **React Router v7** — client-side routing (protected + public-only routes)
 - **TanStack Query v5** — server state (tasks), caching, and optimistic updates
 - **Zustand** — client state (auth session, modal/dialog visibility), persisted to `localStorage`
-- **@dnd-kit/core** — drag-and-drop between board columns
+- **@dnd-kit/core** + **@dnd-kit/sortable** — drag-and-drop, including reordering columns and cards
 - **Axios** — HTTP client with a centralized instance (auth header injection, response unwrapping, 401 handling)
 - **Tailwind CSS v4** — styling, via a small custom design-token theme (see `src/index.css`)
 - **react-hot-toast** — success/error notifications
@@ -70,15 +70,23 @@ src/
 - **Auth** — register / login / logout, JWT persisted in `localStorage` via Zustand,
   attached to every request automatically. A 401 response anywhere logs the person
   out and redirects to `/login`.
-- **Board** — three fixed columns (Queued / In progress / Done) mirroring the
-  backend's task statuses. Fetches all of a user's tasks and groups them client-side.
-- **Drag and drop** — the whole card is both the click target (opens the edit modal)
-  and the drag handle; dnd-kit tells a real drag apart from a plain click by
-  requiring a small pointer-movement threshold before a drag starts. Dropping a
-  card on another column updates its status optimistically (snaps instantly,
-  rolls back if the request fails).
-- **Create / edit / delete** — a shared modal handles both create and edit; delete
-  asks for confirmation first and soft-deletes on the backend.
+- **User-defined columns** — the board has no fixed statuses; each person creates
+  their own columns (e.g. "Queued", "In Review", "Blocked"). A persistent
+  "Add column" button lives in the filter bar so it's reachable without scrolling,
+  even once the board has more columns than fit on screen; a matching "+" tile at
+  the end of the board offers the same action once you're already scrolled there.
+- **Board** — one column per user-defined column, fetched from the server and
+  rendered in order. Fetches all of a user's tasks and groups them client-side.
+- **Full drag-and-drop reordering** — columns can be dragged to reorder the board
+  (via a grip handle that appears on hover), and cards can be dragged both within
+  a column (to reorder) and across columns (to move). The whole card is also the
+  click target for editing; dnd-kit tells a real drag apart from a plain click by
+  requiring a small pointer-movement threshold before a drag starts. Every drag
+  updates the board instantly and persists the new order/column in the background.
+- **Create / edit / delete** — a shared modal handles both create and edit, with a
+  column picker; delete asks for confirmation first and soft-deletes on the
+  backend. Deleting a column asks for confirmation too, since it cascades to every
+  task still inside it.
 - **Filters** — debounced search (title/description) and a priority filter, both
   applied across the whole board.
 

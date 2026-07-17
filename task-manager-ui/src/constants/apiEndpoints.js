@@ -7,6 +7,10 @@ export const API_ENDPOINTS = {
     LOGIN: "/auth/login",
     ME: "/auth/me",
   },
+  COLUMNS: {
+    BASE: "/columns",
+    BY_ID: (id) => `/columns/${id}`,
+  },
   TASKS: {
     BASE: "/tasks",
     BY_ID: (id) => `/tasks/${id}`,

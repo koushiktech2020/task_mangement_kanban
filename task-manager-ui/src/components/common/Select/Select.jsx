@@ -9,7 +9,7 @@ const Select = ({ label, error, options, placeholder, className, id, ...rest }) 
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={selectId} className="text-xs font-semibold uppercase tracking-wide text-text-muted">
+        <label htmlFor={selectId} className="text-xs font-semibold uppercase tracking-wide text-(--color-text-muted)">
           {label}
         </label>
       )}
@@ -31,7 +31,7 @@ const Select = ({ label, error, options, placeholder, className, id, ...rest }) 
             </option>
           ))}
         </select>
-        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-text-faint" />
+        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-(--color-text-faint)" />
       </div>
       {error && <p className="text-xs text-(--color-danger)">{error}</p>}
     </div>

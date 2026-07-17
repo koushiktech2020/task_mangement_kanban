@@ -4,21 +4,16 @@ import Input from "@/components/common/Input";
 import Textarea from "@/components/common/Textarea";
 import Select from "@/components/common/Select";
 import Button from "@/components/common/Button";
-import {
-  TASK_STATUS,
-  TASK_STATUS_OPTIONS,
-  TASK_PRIORITY,
-  TASK_PRIORITY_OPTIONS,
-} from "@/constants/taskConstants";
+import { TASK_PRIORITY, TASK_PRIORITY_OPTIONS } from "@/constants/taskConstants";
 import { toDateInputValue } from "@/utils/formatDate";
 import { useCreateTask, useUpdateTask } from "@/hooks/useTasks";
 
 /* ════ ▶ BUILD INITIAL FORM STATE ════ */
 
-const buildInitialForm = (task) => ({
+const buildInitialForm = (task, columns) => ({
   title: task?.title ?? "",
   description: task?.description ?? "",
-  status: task?.status ?? TASK_STATUS.PENDING,
+  column: task?.column ?? columns[0]?.id ?? "",
   priority: task?.priority ?? TASK_PRIORITY.MEDIUM,
   dueDate: toDateInputValue(task?.dueDate),
 });
@@ -27,14 +22,16 @@ const buildInitialForm = (task) => ({
    between "create" and "edit an existing task" never needs an effect
    to resync state — React just gives us a clean instance) ════ */
 
-const TaskFormFields = ({ task, onClose }) => {
+const TaskFormFields = ({ task, columns, onClose }) => {
   const isEditMode = Boolean(task?.id);
-  const [form, setForm] = useState(() => buildInitialForm(task));
+  const [form, setForm] = useState(() => buildInitialForm(task, columns));
   const [errors, setErrors] = useState({});
 
   const createTask = useCreateTask();
   const updateTask = useUpdateTask();
   const isSaving = createTask.isPending || updateTask.isPending;
+
+  const columnOptions = columns.map((column) => ({ value: column.id, label: column.name }));
 
   const updateField = (field) => (event) => {
     setForm((prev) => ({ ...prev, [field]: event.target.value }));
@@ -52,6 +49,8 @@ const TaskFormFields = ({ task, onClose }) => {
       nextErrors.description = "Description cannot exceed 1000 characters";
     }
 
+    if (!form.column) nextErrors.column = "Choose a column";
+
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
@@ -63,7 +62,7 @@ const TaskFormFields = ({ task, onClose }) => {
     const payload = {
       title: form.title.trim(),
       description: form.description.trim() || undefined,
-      status: form.status,
+      column: form.column,
       priority: form.priority,
       dueDate: form.dueDate || undefined,
     };
@@ -103,11 +102,12 @@ const TaskFormFields = ({ task, onClose }) => {
 
       <div className="grid grid-cols-2 gap-3">
         <Select
-          label="Status"
-          name="status"
-          options={TASK_STATUS_OPTIONS}
-          value={form.status}
-          onChange={updateField("status")}
+          label="Column"
+          name="column"
+          options={columnOptions}
+          value={form.column}
+          onChange={updateField("column")}
+          error={errors.column}
         />
         <Select
           label="Priority"
@@ -139,10 +139,11 @@ const TaskFormFields = ({ task, onClose }) => {
 };
 
 /* ════ ▶ TASK FORM MODAL ════ */
-/* `task` is null (closed), {} (create mode), or a full task (edit mode) — the parent decides via useTaskUIStore. */
+/* `task` is null (closed), {} / { column } (create mode), or a full
+   task (edit mode) — the parent decides via useTaskUIStore. */
 
-const TaskFormModal = ({ task, onClose }) => {
-  const isOpen = Boolean(task);
+const TaskFormModal = ({ task, columns, onClose }) => {
+  const isOpen = Boolean(task) && columns.length > 0;
   const isEditMode = Boolean(task?.id);
 
   return (
@@ -152,7 +153,9 @@ const TaskFormModal = ({ task, onClose }) => {
       title={isEditMode ? "Edit task" : "New task"}
       description={isEditMode ? "Update the details below." : "What needs to get done?"}
     >
-      {isOpen && <TaskFormFields key={task.id ?? "create"} task={task} onClose={onClose} />}
+      {isOpen && (
+        <TaskFormFields key={task.id ?? "create"} task={task} columns={columns} onClose={onClose} />
+      )}
     </Modal>
   );
 };

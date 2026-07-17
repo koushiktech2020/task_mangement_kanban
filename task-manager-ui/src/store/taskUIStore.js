@@ -6,9 +6,9 @@ import { create } from "zustand";
    TanStack Query) and separate from auth state. */
 
 export const useTaskUIStore = create((set) => ({
-  // Form modal: null = closed, {} = create mode, task object = edit mode
+  // Form modal: null = closed, {} / { column } = create mode, task object = edit mode
   formModalTask: null,
-  openCreateModal: () => set({ formModalTask: {} }),
+  openCreateModal: (columnId) => set({ formModalTask: columnId ? { column: columnId } : {} }),
   openEditModal: (task) => set({ formModalTask: task }),
   closeFormModal: () => set({ formModalTask: null }),
 

@@ -21,4 +21,11 @@ export const VALIDATION_MESSAGES = {
   DESCRIPTION_MAX: "Description cannot exceed 1000 characters",
   DUE_DATE_INVALID: "dueDate must be a valid date",
   TASK_ID_INVALID: "Invalid task id",
+  COLUMN_ID_REQUIRED: "column is required",
+  COLUMN_ID_INVALID: "Invalid column id",
+
+  // Column
+  COLUMN_NAME_REQUIRED: "Name is required",
+  COLUMN_NAME_EMPTY: "Name cannot be empty",
+  COLUMN_NAME_MAX: "Name cannot exceed 50 characters",
 } as const;

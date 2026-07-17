@@ -21,18 +21,18 @@ export const createTask = asyncHandler(async (req: Request, res: Response) => {
 });
 
 /* ════ ▶ GET ALL TASKS (with optional filters + pagination) ════ */
-/* GET /api/tasks?status=&priority=&search=&page=&limit= */
+/* GET /api/tasks?column=&priority=&search=&page=&limit= */
 
 export const getAllTasks = asyncHandler(async (req: Request, res: Response) => {
-  const { status, priority, search, page, limit } = req.query as unknown as {
-    status?: string;
+  const { column, priority, search, page, limit } = req.query as unknown as {
+    column?: string;
     priority?: string;
     search?: string;
     page?: number;
     limit?: number;
   };
 
-  const result = await getAllTasksService(req.user!.id, { status, priority, search, page, limit });
+  const result = await getAllTasksService(req.user!.id, { column, priority, search, page, limit });
 
   res.status(200).json(successResponse(MSG.TASKS_FETCHED, result));
 });

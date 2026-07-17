@@ -2,12 +2,6 @@ import { Document, Types } from "mongoose";
 
 /* ════ ▶ TASK ENUMS ════ */
 
-export enum TaskStatus {
-  PENDING = "pending",
-  IN_PROGRESS = "in-progress",
-  COMPLETED = "completed",
-}
-
 export enum TaskPriority {
   LOW = "low",
   MEDIUM = "medium",
@@ -15,15 +9,19 @@ export enum TaskPriority {
 }
 
 /* ════ ▶ TASK INTERFACE ════ */
+/* A task belongs to one of the user's own columns (board.status is now
+   fully user-defined instead of a fixed pending/in-progress/completed enum).
+   `order` positions it within that column, for drag-to-reorder. */
 
 export interface ITask extends Document {
   _id: Types.ObjectId;
   user: Types.ObjectId;
+  column: Types.ObjectId;
   title: string;
   description?: string;
-  status: TaskStatus;
   priority: TaskPriority;
   dueDate?: Date;
+  order: number;
   isDeleted: boolean;
   deletedAt?: Date | null;
   createdAt: Date;
@@ -37,15 +35,17 @@ export interface ITask extends Document {
 export interface CreateTaskDTO {
   title: string;
   description?: string;
-  status?: TaskStatus;
+  column: string;
   priority?: TaskPriority;
   dueDate?: Date;
+  order?: number;
 }
 
 export interface UpdateTaskDTO {
   title?: string;
   description?: string;
-  status?: TaskStatus;
+  column?: string;
   priority?: TaskPriority;
   dueDate?: Date;
+  order?: number;
 }

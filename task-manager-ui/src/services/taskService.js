@@ -5,7 +5,7 @@ import { API_ENDPOINTS } from "@/constants/apiEndpoints";
 
 export const taskService = {
   /**
-   * @param {{ status?: string, priority?: string, search?: string, page?: number, limit?: number }} params
+   * @param {{ column?: string, priority?: string, search?: string, page?: number, limit?: number }} params
    * @returns {Promise<{ tasks: object[], count: number }>}
    */
   getTasks: (params) => axiosClient.get(API_ENDPOINTS.TASKS.BASE, { params }),
@@ -14,14 +14,14 @@ export const taskService = {
   getTaskById: (id) => axiosClient.get(API_ENDPOINTS.TASKS.BY_ID(id)),
 
   /**
-   * @param {{ title: string, description?: string, status?: string, priority?: string, dueDate?: string }} payload
+   * @param {{ title: string, description?: string, column: string, priority?: string, dueDate?: string }} payload
    * @returns {Promise<object>}
    */
   createTask: (payload) => axiosClient.post(API_ENDPOINTS.TASKS.BASE, payload),
 
   /**
    * @param {string} id
-   * @param {Partial<{ title: string, description: string, status: string, priority: string, dueDate: string }>} payload
+   * @param {Partial<{ title: string, description: string, column: string, priority: string, dueDate: string }>} payload
    * @returns {Promise<object>}
    */
   updateTask: (id, payload) => axiosClient.patch(API_ENDPOINTS.TASKS.BY_ID(id), payload),

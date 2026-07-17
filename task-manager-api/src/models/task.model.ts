@@ -1,5 +1,5 @@
 import { Schema, model } from "mongoose";
-import { ITask, TaskStatus, TaskPriority } from "../types/task.types";
+import { ITask, TaskPriority } from "../types/task.types";
 
 /* ════ ▶ TASK SCHEMA ════ */
 
@@ -8,6 +8,12 @@ const taskSchema = new Schema<ITask>(
     user: {
       type: Schema.Types.ObjectId,
       ref: "User",
+      required: true,
+      index: true,
+    },
+    column: {
+      type: Schema.Types.ObjectId,
+      ref: "Column",
       required: true,
       index: true,
     },
@@ -23,11 +29,6 @@ const taskSchema = new Schema<ITask>(
       maxlength: [1000, "Description cannot exceed 1000 characters"],
       default: "",
     },
-    status: {
-      type: String,
-      enum: Object.values(TaskStatus),
-      default: TaskStatus.PENDING,
-    },
     priority: {
       type: String,
       enum: Object.values(TaskPriority),
@@ -36,6 +37,11 @@ const taskSchema = new Schema<ITask>(
     dueDate: {
       type: Date,
       default: null,
+    },
+    order: {
+      type: Number,
+      required: true,
+      default: 0,
     },
     isDeleted: {
       type: Boolean,
@@ -85,7 +91,8 @@ taskSchema.pre(/^find/, function (this: import("mongoose").Query<unknown, ITask>
 
 /* ════ ▶ INDEXES ════ */
 
-taskSchema.index({ status: 1 });
+taskSchema.index({ column: 1 });
+taskSchema.index({ column: 1, order: 1 });
 taskSchema.index({ priority: 1 });
 taskSchema.index({ isDeleted: 1 });
 taskSchema.index({ title: "text", description: "text" });

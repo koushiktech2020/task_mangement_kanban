@@ -3,6 +3,7 @@ import cors from "cors";
 import morgan from "morgan";
 import taskRoutes from "./routes/task.routes";
 import authRoutes from "./routes/auth.routes";
+import columnRoutes from "./routes/column.routes";
 import { notFoundHandler, globalErrorHandler } from "./middlewares/errorHandler";
 
 /* ════ ▶ EXPRESS APP SETUP ════ */
@@ -26,6 +27,7 @@ app.get("/", (req: Request, res: Response) => {
 /* ════ ▶ ROUTES ════ */
 
 app.use("/api/auth", authRoutes);
+app.use("/api/columns", columnRoutes);
 app.use("/api/tasks", taskRoutes);
 
 /* ════ ▶ ERROR HANDLERS (must be last) ════ */

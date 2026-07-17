@@ -1,4 +1,5 @@
-import { useDraggable } from "@dnd-kit/core";
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import { CalendarClock, Pencil, Trash2 } from "lucide-react";
 import { PRIORITY_META } from "@/constants/taskConstants";
 import { formatShortDate, isOverdue } from "@/utils/formatDate";
@@ -10,21 +11,24 @@ import Badge from "@/components/common/Badge";
    editing. dnd-kit's PointerSensor (activationConstraint: distance)
    tells a real drag apart from a plain click, so both can share the
    same surface — no separate grip icon needed. Edit/delete buttons
-   stop propagation so they don't also trigger "open edit". */
+   stop propagation so they don't also trigger "open edit". useSortable
+   (not plain useDraggable) so cards can reorder within a column and
+   report their position while dragging over another column. */
 
 const TaskCard = ({ task, onEdit, onDelete }) => {
-  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: task.id,
-    data: { status: task.status },
+    data: { type: "task", column: task.column },
   });
 
   const priority = PRIORITY_META[task.priority];
   const dueLabel = formatShortDate(task.dueDate);
-  const overdue = isOverdue(task.dueDate, task.status);
+  const overdue = isOverdue(task.dueDate);
 
-  const style = transform
-    ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` }
-    : undefined;
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
 
   const stop = (fn) => (event) => {
     event.stopPropagation();
@@ -45,7 +49,7 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
       }}
       className={cx(
         "group relative cursor-grab touch-none rounded-xl border border-(--color-border) bg-(--color-surface) p-3.5 text-left transition-shadow active:cursor-grabbing",
-        isDragging ? "z-40 opacity-90 shadow-lg" : "shadow-sm hover:shadow-md"
+        isDragging ? "z-40 opacity-40" : "shadow-sm hover:shadow-md"
       )}
     >
       {/* Priority signal bar */}
@@ -61,7 +65,7 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
         </p>
 
         {task.description && (
-          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-text-muted">
+          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-(--color-text-muted)">
             {task.description}
           </p>
         )}
@@ -73,7 +77,7 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
               <span
                 className={cx(
                   "inline-flex items-center gap-1 whitespace-nowrap text-[11px]",
-                  overdue ? "font-medium text-(--color-danger)" : "text-text-faint"
+                  overdue ? "font-medium text-(--color-danger)" : "text-(--color-text-faint)"
                 )}
               >
                 <CalendarClock className="size-3" />
@@ -87,7 +91,7 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
               type="button"
               onClick={stop(onEdit)}
               aria-label="Edit task"
-              className="rounded-md p-1.5 text-text-faint transition-colors hover:bg-(--color-surface-3) hover:text-(--color-text)"
+              className="rounded-md p-1.5 text-(--color-text-faint) transition-colors hover:bg-(--color-surface-3) hover:text-(--color-text)"
             >
               <Pencil className="size-3.5" />
             </button>
@@ -95,7 +99,7 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
               type="button"
               onClick={stop(onDelete)}
               aria-label="Delete task"
-              className="rounded-md p-1.5 text-text-faint transition-colors hover:bg-(--color-danger-soft) hover:text-(--color-danger)"
+              className="rounded-md p-1.5 text-(--color-text-faint) transition-colors hover:bg-(--color-danger-soft) hover:text-(--color-danger)"
             >
               <Trash2 className="size-3.5" />
             </button>

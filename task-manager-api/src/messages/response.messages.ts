@@ -18,6 +18,14 @@ export const RESPONSE_MESSAGES = {
   TASK_UPDATED: "Task updated successfully",
   TASK_DELETED: "Task deleted successfully",
   TASK_NOT_FOUND: "Task not found",
+  COLUMN_NOT_FOUND_FOR_TASK: "Column not found",
+
+  // Column
+  COLUMN_CREATED: "Column created successfully",
+  COLUMNS_FETCHED: "Columns fetched successfully",
+  COLUMN_UPDATED: "Column updated successfully",
+  COLUMN_DELETED: "Column deleted successfully",
+  COLUMN_NOT_FOUND: "Column not found",
 
   // Generic
   ROUTE_NOT_FOUND: "Route not found",

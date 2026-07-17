@@ -151,16 +151,32 @@ For a regular validation failure (missing/invalid field), all error messages com
 
 Fields like `dueDate` are coerced right in the schema (string → Date), so no manual parsing is needed in the controller/service.
 
+## Column Model
+
+Columns are user-defined board lanes (e.g. "Queued", "In Review", "Blocked") — there's no fixed status enum anymore. Every task belongs to one of the logged-in user's own columns.
+
+| Field       | Type          | Required | Default   | Notes                                          |
+|-------------|---------------|----------|-----------|--------------------------------------------------|
+| user        | ObjectId (ref)| ✅ (auto)| -         | set from the token, never sent in the request body |
+| name        | String        | ✅       | -         | max 50 chars                                    |
+| color       | String        | ❌       | auto      | hex color, auto-assigned from a rotating palette if omitted |
+| order       | Number        | auto     | -         | display order; new columns append to the end    |
+| createdAt   | Date          | auto     | -         | -                                                |
+| updatedAt   | Date          | auto     | -         | -                                                |
+
+Deleting a column (`DELETE /api/columns/:id`) also soft-deletes every task still under it — a task can't be left pointing at a column that no longer exists.
+
 ## Task Model
 
 | Field       | Type          | Required | Default   | Notes                                          |
 |-------------|---------------|----------|-----------|--------------------------------------------------|
 | user        | ObjectId (ref)| ✅ (auto)| -         | set from the token, never sent in the request body |
+| column      | ObjectId (ref)| ✅       | -         | must be one of the logged-in user's own columns |
 | title       | String        | ✅       | -         | max 150 chars                                   |
 | description | String        | ❌       | ""        | max 1000 chars                                  |
-| status      | String        | ❌       | pending   | `pending` \| `in-progress` \| `completed`       |
 | priority    | String        | ❌       | medium    | `low` \| `medium` \| `high`                     |
 | dueDate     | Date          | ❌       | null      | ISO date string                                 |
+| order       | Number        | auto     | appended  | position within its column, for drag-to-reorder |
 | isDeleted   | Boolean       | auto     | false     | soft-delete flag, hidden from normal reads      |
 | deletedAt   | Date          | auto     | null      | set when the task is soft-deleted               |
 | createdAt   | Date          | auto     | -         | -                                                |
@@ -172,41 +188,78 @@ Fields like `dueDate` are coerced right in the schema (string → Date), so no m
 
 Base URL: `http://localhost:3200`
 
-Every `/api/tasks` endpoint requires the header: `Authorization: Bearer <token>`
+Every endpoint below requires the header: `Authorization: Bearer <token>`
 
-### 1. Create Task
+### Columns
+
+#### 1. Create Column
+`POST /api/columns`
+
+```json
+{
+  "name": "In Review"
+}
+```
+
+`color` is optional — omit it and one gets auto-assigned from a rotating palette.
+
+#### 2. Get All Columns
+`GET /api/columns`
+
+Response body: `{ columns: [...], count: number }`, ordered by `order`.
+
+#### 3. Update Column
+`PATCH /api/columns/:id`
+
+```json
+{
+  "name": "Blocked",
+  "order": 2
+}
+```
+
+#### 4. Delete Column
+`DELETE /api/columns/:id`
+
+Cascades: every task still in this column is soft-deleted too.
+
+### Tasks
+
+#### 1. Create Task
 `POST /api/tasks`
 
 ```json
 {
   "title": "Finish Raya dashboard",
   "description": "Add revenue trend chart",
-  "status": "in-progress",
+  "column": "64f1a2b3c4d5e6f7a8b9c0aa",
   "priority": "high",
   "dueDate": "2026-07-20"
 }
 ```
 
-### 2. Get All Tasks (filter + pagination, own tasks only)
-`GET /api/tasks?status=pending&priority=high&search=dashboard&page=1&limit=10`
+`column` must be the id of one of the logged-in user's own columns — the server verifies ownership before saving.
+
+#### 2. Get All Tasks (filter + pagination, own tasks only)
+`GET /api/tasks?column=64f1a2b3c4d5e6f7a8b9c0aa&priority=high&search=dashboard&page=1&limit=10`
 
 Response body: `{ tasks: [...], count: number }` — `count` is the total number of matching tasks (not just the current page).
 
-### 3. Get Single Task
+#### 3. Get Single Task
 `GET /api/tasks/:id`
 
-### 4. Update Task
+#### 4. Update Task
 `PATCH /api/tasks/:id`
 
 ```json
 {
-  "status": "completed"
+  "column": "64f1a2b3c4d5e6f7a8b9c0bb"
 }
 ```
 
-At least one field is required; only the fields you send get updated.
+At least one field is required; only the fields you send get updated. Moving a task to a different column (e.g. via drag-and-drop on the board) is just a `column` update — the new column's ownership is re-verified the same way as on create.
 
-### 5. Delete Task (soft delete)
+#### 5. Delete Task (soft delete)
 `DELETE /api/tasks/:id`
 
 ## Response Format
@@ -220,8 +273,8 @@ Every response follows a standard structure (**`body`** instead of `data`), and 
   "body": {
     "id": "64f1a2b3c4d5e6f7a8b9c0d1",
     "user": "64f1a2b3c4d5e6f7a8b9c0d0",
+    "column": "64f1a2b3c4d5e6f7a8b9c0aa",
     "title": "Finish Raya dashboard",
-    "status": "in-progress",
     "priority": "high",
     "isDeleted": false,
     "createdAt": "2026-07-16T10:00:00.000Z",

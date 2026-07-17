@@ -16,9 +16,9 @@ export const formatShortDate = (value) => {
   return new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short" }).format(date);
 };
 
-/** Whether a due date is in the past (and the task isn't done) */
-export const isOverdue = (value, status) => {
-  if (!value || status === "completed") return false;
+/** Whether a due date is in the past */
+export const isOverdue = (value) => {
+  if (!value) return false;
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return false;
   const today = new Date();
