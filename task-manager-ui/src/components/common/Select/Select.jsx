@@ -9,7 +9,7 @@ const Select = ({ label, error, options, placeholder, className, id, ...rest }) 
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={selectId} className="text-xs font-semibold uppercase tracking-wide text-(--color-text-muted)">
+        <label htmlFor={selectId} className="font-mono-ui text-[11px] font-semibold uppercase tracking-wide text-(--color-text-muted)">
           {label}
         </label>
       )}

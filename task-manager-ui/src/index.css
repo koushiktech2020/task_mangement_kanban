@@ -1,34 +1,47 @@
 @import "tailwindcss";
 
 /* ════════════════════════════════════════════════════════════
-   ▶ DESIGN TOKENS
-   Matched to react_demo: plain default font stack, white surfaces,
-   gray-scale text/borders, and blue-600 as the one accent color.
-   No custom fonts, no gradients, no heavy shadows — flat and clean.
+   ▶ DESIGN TOKENS — "Drafting Ledger"
+   A workshop feel for a personal task board: an ink-navy canvas
+   the columns are pinned to, warm paper-white surfaces for cards
+   and forms, and a single ledger-teal accent. Space Grotesk carries
+   headings, Inter carries body copy, JetBrains Mono stamps counts,
+   dates and labels — the small ledger-like detail that gives the
+   board its character.
    ════════════════════════════════════════════════════════════ */
 @theme {
-  --color-base: #f9fafb;
-  --color-surface: #ffffff;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-base: #f4f2ec;
+  --color-surface: #fbfaf6;
   --color-surface-2: #ffffff;
-  --color-surface-3: #f3f4f6;
-  --color-border: #e5e7eb;
-  --color-border-soft: #f3f4f6;
-  --color-border-input: #d1d5db;
+  --color-surface-3: #eeece3;
+  --color-border: #e2ded0;
+  --color-border-soft: #ece9de;
+  --color-border-input: #cfc9b8;
 
-  --color-text: #111827;
-  --color-text-muted: #4b5563;
-  --color-text-faint: #9ca3af;
+  --color-text: #1f2430;
+  --color-text-muted: #5c6270;
+  --color-text-faint: #93917f;
 
-  --color-accent: #2563eb;
-  --color-accent-soft: #eff6ff;
-  --color-accent-strong: #1d4ed8;
+  --color-accent: #0f8a7e;
+  --color-accent-soft: #e2f2ee;
+  --color-accent-strong: #0b6d63;
   --color-accent-ink: #ffffff;
 
-  --color-status-pending: #6b7280;
-  --color-status-progress: #2563eb;
-  --color-status-completed: #059669;
-  --color-danger: #dc2626;
-  --color-danger-soft: #fef2f2;
+  --color-status-pending: #6b6f5f;
+  --color-status-progress: #0f8a7e;
+  --color-status-completed: #2f6b3f;
+  --color-danger: #c1442b;
+  --color-danger-soft: #fbeae4;
+
+  /* Board canvas — an ink-navy drafting table the columns are pinned to */
+  --color-board-from: #1c2b3d;
+  --color-board-to: #0c1420;
+  --color-list-bg: #fbfaf6;
+  --color-list-bg-hover: #f2efe4;
 }
 
 html {
@@ -38,12 +51,55 @@ html {
 body {
   background-color: var(--color-base);
   color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-ui {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum";
 }
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* Board canvas texture — a faint dot grid, like graph paper on a
+   drafting table. Columns and cards float on top of it. */
+.board-canvas {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(160deg, var(--color-board-from), var(--color-board-to));
+  background-size: 22px 22px, 100% 100%;
+}
+
+/* Folder-tab column header — a small die-cut tab in the column's own
+   color, like a manila folder pinned to the drafting-table canvas. */
+.column-tab {
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+}
+
+/* Index-card tear line — a dashed rule standing in for a perforation,
+   separating a card's body from its stamped meta row. */
+.card-tear {
+  border-top: 1px dashed var(--color-border-input);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
 }
 
 @media (prefers-reduced-motion: reduce) {

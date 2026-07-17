@@ -157,7 +157,7 @@ const TaskBoard = ({ columns, tasks, onEdit, onDelete }) => {
       onDragCancel={() => setActiveItem(null)}
     >
       <SortableContext items={columnOrder} strategy={horizontalListSortingStrategy}>
-        <div className="mx-auto flex w-full max-w-[1180px] flex-1 items-start gap-5 overflow-x-auto px-4 pb-10 sm:px-8">
+        <div className="flex w-full flex-1 items-start gap-3 overflow-x-auto px-4 pb-6 pt-4 sm:px-8">
           {orderedColumns.map((column) => (
             <TaskColumn
               key={column.id}
@@ -167,7 +167,7 @@ const TaskBoard = ({ columns, tasks, onEdit, onDelete }) => {
               onDelete={onDelete}
             />
           ))}
-          <AddColumnButton />
+          {orderedColumns.length === 0 && <AddColumnButton />}
         </div>
       </SortableContext>
 

@@ -8,7 +8,7 @@ const Textarea = ({ label, error, className, id, rows = 3, ...rest }) => {
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={textareaId} className="text-xs font-semibold uppercase tracking-wide text-(--color-text-muted)">
+        <label htmlFor={textareaId} className="font-mono-ui text-[11px] font-semibold uppercase tracking-wide text-(--color-text-muted)">
           {label}
         </label>
       )}

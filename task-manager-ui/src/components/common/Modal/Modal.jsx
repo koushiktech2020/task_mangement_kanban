@@ -41,7 +41,7 @@ const Modal = ({ isOpen, onClose, title, description, children, size = "md" }) =
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <h2 id="modal-title" className="text-lg font-bold text-(--color-text)">
+            <h2 id="modal-title" className="font-display text-lg font-semibold text-(--color-text)">
               {title}
             </h2>
             {description && (

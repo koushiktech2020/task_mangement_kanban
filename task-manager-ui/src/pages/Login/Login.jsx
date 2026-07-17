@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Lock, Mail, SquareKanban } from "lucide-react";
+import { Lock, Mail } from "lucide-react";
 import Input from "@/components/common/Input";
 import Button from "@/components/common/Button";
 import AuthLayout from "@/components/layout/AuthLayout";
@@ -22,20 +22,17 @@ const Login = () => {
     <AuthLayout>
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-(--color-accent-soft) text-(--color-accent) lg:hidden">
-            <SquareKanban className="size-5" strokeWidth={2.25} />
-          </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-(--color-text)">
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-white">
             Welcome back
           </h1>
-          <p className="mt-1.5 text-sm text-(--color-text-muted)">
+          <p className="mt-1.5 text-sm text-white/70">
             Sign in to get back to your board — your tasks are right where you left them.
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col gap-4 rounded-xl border border-(--color-border) bg-(--color-surface) p-6 shadow-sm"
+          className="flex flex-col gap-4 rounded-xl border border-(--color-border) bg-(--color-surface) p-6 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.45)]"
         >
           <Input
             label="Email"
@@ -65,9 +62,9 @@ const Login = () => {
           </Button>
         </form>
 
-        <p className="mt-5 text-center text-sm text-(--color-text-muted)">
+        <p className="mt-5 text-center text-sm text-white/70">
           New here?{" "}
-          <Link to={ROUTE_PATHS.REGISTER} className="font-medium text-(--color-accent) hover:underline">
+          <Link to={ROUTE_PATHS.REGISTER} className="font-medium text-white hover:underline">
             Create an account
           </Link>
         </p>

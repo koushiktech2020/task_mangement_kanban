@@ -6,6 +6,7 @@ import TaskFormModal from "@/components/tasks/TaskFormModal";
 import DeleteTaskDialog from "@/components/tasks/DeleteTaskDialog";
 import DeleteColumnDialog from "@/components/tasks/DeleteColumnDialog";
 import AddColumnModal from "@/components/tasks/AddColumnModal";
+import ImportTasksModal from "@/components/tasks/ImportTasksModal";
 import Loader from "@/components/common/Loader";
 import EmptyState from "@/components/common/EmptyState";
 import { useTasksQuery } from "@/hooks/useTasks";
@@ -19,6 +20,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 const Board = () => {
   const [search, setSearch] = useState("");
   const [priority, setPriority] = useState("");
+  const [isImportOpen, setIsImportOpen] = useState(false);
   const debouncedSearch = useDebounce(search);
 
   const {
@@ -60,33 +62,45 @@ const Board = () => {
         onPriorityChange={setPriority}
         onAddClick={() => openCreateModal()}
         addDisabled={columns.length === 0}
+        onImportClick={() => setIsImportOpen(true)}
       />
 
-      {isLoading && <Loader label="Loading your board…" fullHeight />}
+      <div className="board-canvas flex flex-1 flex-col">
+        {isLoading && (
+          <div className="flex flex-1 items-center justify-center px-4 py-16">
+            <div className="rounded-xl bg-(--color-surface) px-8 py-6 shadow-lg">
+              <Loader label="Loading your board…" />
+            </div>
+          </div>
+        )}
 
-      {isError && (
-        <div className="px-4 sm:px-8">
-          <EmptyState
-            icon={AlertTriangle}
-            title="Couldn't load your board"
-            description={error?.message || "Check that the API is running and try again."}
+        {isError && (
+          <div className="flex flex-1 items-center justify-center px-4 py-16">
+            <div className="w-full max-w-md rounded-xl bg-(--color-surface) p-2 shadow-lg">
+              <EmptyState
+                icon={AlertTriangle}
+                title="Couldn't load your board"
+                description={error?.message || "Check that the API is running and try again."}
+              />
+            </div>
+          </div>
+        )}
+
+        {!isLoading && !isError && (
+          <TaskBoard
+            columns={columns}
+            tasks={tasksData?.tasks ?? []}
+            onEdit={openEditModal}
+            onDelete={openDeleteDialog}
           />
-        </div>
-      )}
-
-      {!isLoading && !isError && (
-        <TaskBoard
-          columns={columns}
-          tasks={tasksData?.tasks ?? []}
-          onEdit={openEditModal}
-          onDelete={openDeleteDialog}
-        />
-      )}
+        )}
+      </div>
 
       <TaskFormModal task={formModalTask} columns={columns} onClose={closeFormModal} />
       <DeleteTaskDialog task={taskPendingDelete} onClose={closeDeleteDialog} />
       <DeleteColumnDialog column={columnPendingDelete} onClose={closeDeleteColumnDialog} />
       <AddColumnModal />
+      <ImportTasksModal isOpen={isImportOpen} onClose={() => setIsImportOpen(false)} />
     </div>
   );
 };

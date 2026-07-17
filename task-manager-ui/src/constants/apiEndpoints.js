@@ -14,5 +14,6 @@ export const API_ENDPOINTS = {
   TASKS: {
     BASE: "/tasks",
     BY_ID: (id) => `/tasks/${id}`,
+    IMPORT: "/tasks/import",
   },
 };

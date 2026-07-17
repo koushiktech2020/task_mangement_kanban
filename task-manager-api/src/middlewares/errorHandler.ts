@@ -39,5 +39,11 @@ export const globalErrorHandler = (
     return;
   }
 
+  // Multer upload errors (file too large, unexpected field name, etc.)
+  if (err.name === "MulterError") {
+    res.status(400).json(errorResponse(err.message));
+    return;
+  }
+
   res.status(500).json(errorResponse(MSG.INTERNAL_SERVER_ERROR, err.message));
 };

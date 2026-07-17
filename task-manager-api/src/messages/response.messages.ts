@@ -19,6 +19,7 @@ export const RESPONSE_MESSAGES = {
   TASK_DELETED: "Task deleted successfully",
   TASK_NOT_FOUND: "Task not found",
   COLUMN_NOT_FOUND_FOR_TASK: "Column not found",
+  TASKS_IMPORTED: "Tasks imported successfully",
 
   // Column
   COLUMN_CREATED: "Column created successfully",

@@ -103,3 +103,21 @@ export const useDeleteTask = () => {
     },
   });
 };
+
+/* ════ ▶ IMPORT FROM CSV/XLSX ════ */
+/* May create new columns as a side effect (the backend creates any
+   column name it hasn't seen before), so both caches need invalidating.
+   No toast here — the modal shows the full summary (created/skipped
+   counts) inline, which carries more useful detail than a one-liner. */
+
+export const useImportTasks = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: taskService.importTasks,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["columns"] });
+    },
+  });
+};

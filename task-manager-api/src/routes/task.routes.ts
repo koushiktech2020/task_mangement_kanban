@@ -5,9 +5,11 @@ import {
   getTaskById,
   updateTask,
   deleteTask,
+  importTasks,
 } from "../controllers/task.controller";
 import { authMiddleware } from "../middlewares/auth.middleware";
 import { validate } from "../middlewares/validate.middleware";
+import { uploadTasksFile } from "../middlewares/upload.middleware";
 import {
   createTaskSchema,
   updateTaskSchema,
@@ -22,6 +24,7 @@ const router = Router();
 
 router.use(authMiddleware);
 
+router.post("/import", uploadTasksFile, importTasks);
 router.post("/", validate(createTaskSchema), createTask);
 router.get("/", validate(getAllTasksQuerySchema, "query"), getAllTasks);
 router.get("/:id", validate(taskIdParamSchema, "params"), getTaskById);

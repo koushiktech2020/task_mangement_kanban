@@ -28,4 +28,18 @@ export const taskService = {
 
   /** @returns {Promise<object>} the soft-deleted task */
   deleteTask: (id) => axiosClient.delete(API_ENDPOINTS.TASKS.BY_ID(id)),
+
+  /**
+   * Uploads a .csv/.xls/.xlsx file — rows are grouped by their "column"
+   * value, missing columns are created, and tasks are added one by one.
+   * @param {File} file
+   * @returns {Promise<{ totalRows: number, columnsCreated: number, tasksCreated: number, tasks: object[], skipped: { row: number, message: string }[] }>}
+   */
+  importTasks: (file) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    return axiosClient.post(API_ENDPOINTS.TASKS.IMPORT, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
 };

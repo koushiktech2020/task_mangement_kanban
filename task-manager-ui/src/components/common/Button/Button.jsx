@@ -33,7 +33,7 @@ const Button = ({
       type={type}
       disabled={disabled || isLoading}
       className={cx(
-        "inline-flex items-center justify-center rounded-lg font-semibold transition-colors",
+        "font-display inline-flex items-center justify-center rounded-lg font-semibold transition-colors",
         "disabled:opacity-50 disabled:cursor-not-allowed",
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],

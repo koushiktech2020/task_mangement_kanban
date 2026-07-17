@@ -6,9 +6,12 @@ import {
   updateTaskService,
   deleteTaskService,
 } from "../services/task.service";
+import { importTasksFromFile } from "../services/import.service";
 import { asyncHandler } from "../utils/asyncHandler";
 import { successResponse } from "../utils/apiResponse";
+import { ApiError } from "../utils/ApiError";
 import { RESPONSE_MESSAGES as MSG } from "../messages/response.messages";
+import { VALIDATION_MESSAGES as VMSG } from "../messages/validation.messages";
 import { CreateTaskDTO, UpdateTaskDTO } from "../types/task.types";
 
 /* ════ ▶ CREATE TASK ════ */
@@ -60,4 +63,18 @@ export const updateTask = asyncHandler(async (req: Request, res: Response) => {
 export const deleteTask = asyncHandler(async (req: Request, res: Response) => {
   const task = await deleteTaskService(req.user!.id, req.params.id);
   res.status(200).json(successResponse(MSG.TASK_DELETED, task));
+});
+
+/* ════ ▶ IMPORT TASKS FROM A CSV/XLSX FILE ════ */
+/* POST /api/tasks/import (multipart/form-data, field name "file")
+   Creates any columns referenced by name that don't exist yet, then
+   creates the tasks one by one in file order. */
+
+export const importTasks = asyncHandler(async (req: Request, res: Response) => {
+  if (!req.file) {
+    throw new ApiError(400, VMSG.IMPORT_FILE_REQUIRED);
+  }
+
+  const summary = await importTasksFromFile(req.user!.id, req.file.buffer);
+  res.status(201).json(successResponse(MSG.TASKS_IMPORTED, summary));
 });

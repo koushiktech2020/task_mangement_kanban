@@ -12,7 +12,7 @@ const NotFound = () => {
         <Compass className="size-6" />
       </div>
       <div>
-        <h1 className="text-2xl font-extrabold text-(--color-text)">
+        <h1 className="font-display text-2xl font-semibold text-(--color-text)">
           Nothing here
         </h1>
         <p className="mt-1 text-sm text-(--color-text-muted)">

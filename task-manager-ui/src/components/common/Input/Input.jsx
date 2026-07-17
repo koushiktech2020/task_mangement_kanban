@@ -8,7 +8,7 @@ const Input = ({ label, error, icon: Icon, className, id, ...rest }) => {
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={inputId} className="text-xs font-semibold uppercase tracking-wide text-(--color-text-muted)">
+        <label htmlFor={inputId} className="font-mono-ui text-[11px] font-semibold uppercase tracking-wide text-(--color-text-muted)">
           {label}
         </label>
       )}

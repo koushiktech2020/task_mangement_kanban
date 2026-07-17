@@ -12,14 +12,15 @@ const App = () => {
         position="top-right"
         toastOptions={{
           style: {
-            background: "#ffffff",
-            color: "#111827",
-            border: "1px solid #e5e7eb",
-            boxShadow: "0 4px 12px -2px rgba(17, 24, 39, 0.1)",
+            background: "#fbfaf6",
+            color: "#1f2430",
+            border: "1px solid #e2ded0",
+            boxShadow: "0 4px 12px -2px rgba(28, 43, 61, 0.15)",
             fontSize: "13px",
+            fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif",
           },
-          success: { iconTheme: { primary: "#059669", secondary: "#ffffff" } },
-          error: { iconTheme: { primary: "#dc2626", secondary: "#ffffff" } },
+          success: { iconTheme: { primary: "#0f8a7e", secondary: "#fbfaf6" } },
+          error: { iconTheme: { primary: "#c1442b", secondary: "#fbfaf6" } },
         }}
       />
     </BrowserRouter>
