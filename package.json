@@ -1,0 +1,17 @@
+{
+  "name": "taskboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Taskboard — root commands for the API and UI projects (no dependencies of its own)",
+  "scripts": {
+    "install:all": "npm --prefix task-manager-api install && npm --prefix task-manager-ui install",
+    "install:api": "npm --prefix task-manager-api install",
+    "install:ui": "npm --prefix task-manager-ui install",
+    "dev": "node scripts/dev.js",
+    "dev:api": "npm --prefix task-manager-api run dev",
+    "dev:ui": "npm --prefix task-manager-ui run dev",
+    "build": "npm --prefix task-manager-api run build && npm --prefix task-manager-ui run build",
+    "build:api": "npm --prefix task-manager-api run build",
+    "build:ui": "npm --prefix task-manager-ui run build"
+  }
+}

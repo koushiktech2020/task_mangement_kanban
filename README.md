@@ -40,10 +40,26 @@ npm run dev
 **4. Open** `http://localhost:3080`, create an account, and start dragging
 tasks around.
 
+## Root Commands
+
+Run these from the repo root. The root `package.json` only forwards to the
+two projects — it has no dependencies or `node_modules` of its own.
+
+| Command               | What it does                                      |
+|-----------------------|---------------------------------------------------|
+| `npm run install:all` | Install dependencies in both API and UI           |
+| `npm run dev`         | Start API (3200) and UI (3080) together           |
+| `npm run build`       | Build API, then UI                                |
+
+Per-project variants: `install:api`, `install:ui`, `dev:api`, `dev:ui`,
+`build:api`, `build:ui`.
+
 ## Repo Layout
 
 ```
 task_mangement/
+├── package.json          # Root commands only (install / dev / build)
+├── scripts/dev.js        # Starts API + UI together for `npm run dev`
 ├── task-manager-api/     # Backend — see its own README for API docs
 └── task-manager-ui/      # Frontend — see its own README for architecture
 ```
